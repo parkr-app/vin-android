@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  example:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check that app.parkr:vin is on Maven Central
+        id: published
+        run: |
+          version=$(sed -n 's/.*app\.parkr:vin:\([0-9A-Za-z.-]*\).*/\1/p' example/app/build.gradle.kts)
+          if curl -fsI "https://repo1.maven.org/maven2/app/parkr/vin/$version/vin-$version.pom" >/dev/null; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "app.parkr:vin:$version is not on Maven Central yet" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/setup-java@v5
+        if: steps.published.outputs.available == 'true'
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v5
+        if: steps.published.outputs.available == 'true'
+      - name: Build the example app against app.parkr:vin from Maven Central
+        if: steps.published.outputs.available == 'true'
+        working-directory: example
+        run: ./gradlew assembleDebug --stacktrace
