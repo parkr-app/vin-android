@@ -68,6 +68,21 @@ Vin.findInText("VIN: WVW ZZZ 1K Z8W 123456")
 
 Model year: position 10 repeats every 30 years. VinKit picks the cycle from position 7 for North American VINs and for VINs with a valid check digit; otherwise `modelYears` lists every possible year, newest first.
 
+## Offline vehicle database (PRO)
+
+Without it, decoding gives the make, country, model year and plant code. The optional database, about 1.9 MB, adds a `details` object with the model, series, trim, body, engine, fuel, transmission, drive and factory. It is read by the native SDK and never goes online. It covers vehicles sold in the US, of every type; for other vehicles `details` is missing. PRO feature: it needs a license key in release builds.
+
+Add one dependency. VinKit finds it by itself:
+
+```kotlin
+implementation("app.parkr:vin-db:0.1.0")
+```
+
+```kotlin
+val details = Vin.decode("1HGCM82633A004352")?.details
+println("${details?.model} ${details?.trim}")
+```
+
 ## Photos (PRO)
 
 ```kotlin

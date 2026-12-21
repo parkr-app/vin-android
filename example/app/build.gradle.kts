@@ -27,5 +27,6 @@ kotlin {
 
 dependencies {
   implementation("app.parkr:vin:0.1.0")
+  implementation("app.parkr:vin-db:0.1.0")
   implementation("androidx.activity:activity-ktx:1.10.1")
 }

@@ -51,7 +51,8 @@ class MainActivity : ComponentActivity() {
     return listOfNotNull(
       result.vin,
       listOfNotNull(info.make, info.country).joinToString(", ").ifEmpty { null },
-      info.modelYears.takeIf { it.isNotEmpty() }?.joinToString(" or ", prefix = "Model year "),
+      info.details?.let { listOfNotNull(it.modelYear, it.model, it.trim).joinToString(" ") }
+        ?: info.modelYears.takeIf { it.isNotEmpty() }?.joinToString(" or ", prefix = "Model year "),
       if (info.checksumValid) "Check digit valid" else null,
     ).joinToString("\n")
   }
