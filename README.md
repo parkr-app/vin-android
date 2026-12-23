@@ -50,7 +50,7 @@ The view follows the activity lifecycle by itself. Request the `CAMERA` permissi
 
 `onVin` fires once per VIN when several reads agree; the same VIN is reported again only after it has been out of view for 3 seconds. Each `VinResult` has `vin`, `source` (`TEXT` or `BARCODE`), `checksumValid`, the decoded `info`, and for camera results `box` (fractions of the upright frame), `frameWidth` and `frameHeight`.
 
-`VinCameraView` properties: `isActive`, `scansText`, `scansBarcodes`, `showFps`, `mockImage` (an image to scan instead of the camera, for the emulator), and the PRO properties `zoom`, `torch`, `throttle` (minimum milliseconds between scanned frames, 100 by default), `region` and `overlayStyle`. Turning off `showOverlay` or `showRegion` is PRO.
+`VinCameraView` properties: `isActive`, `scansText`, `scansBarcodes`, `showFps`, `mockImage` (an image to scan instead of the camera, for the emulator), and the PRO properties `zoom`, `torch`, `throttle` (minimum milliseconds between scanned frames, 0 by default: as fast as the device allows), `region` and `overlayStyle`. Turning off `showOverlay` or `showRegion` is PRO.
 
 ```kotlin
 camera.zoom = 2.0
