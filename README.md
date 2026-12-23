@@ -11,7 +11,7 @@ On-device VIN scanner and decoder for Android apps written in Kotlin. Reads VINs
 - Live boxes over the camera preview, zoom, torch and a scan area
 - VINs in photos
 
-**The basic scanner is free, also in production.** PRO features need a license key in release builds and work without one in debuggable builds and on emulators. Get a key at [vin.parkr.app](https://vin.parkr.app).
+**The basic scanner is free, also in production.** PRO features need a license key in release builds and work without one in debuggable builds. A release build needs a key on an emulator too. Get a key at [vin.parkr.app](https://vin.parkr.app).
 
 ## Installation
 
