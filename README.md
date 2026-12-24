@@ -2,7 +2,11 @@
 
 On-device VIN scanner and decoder for Android apps written in Kotlin. Reads VINs from printed text and barcodes, checks them and decodes them offline. VinKit is the native SDK behind [react-native-vin](https://github.com/parkr-app/react-native-vin); one license key works for both.
 
-> Private preview. `app.parkr:vin` is published to Maven Central with the first release.
+<p align="center">
+  <img src="https://vin.parkr.app/screenshots/android-barcode-honda.webp" width="200" alt="Android: a live scan reads the VIN barcode on a Honda label">
+  <img src="https://vin.parkr.app/screenshots/android-decode-volkswagen.webp" width="200" alt="Android: a typed Volkswagen VIN decoded to make, factory and model year">
+</p>
+<p align="center"><sub>The Honda label is a sample.</sub></p>
 
 - Fully offline, runs on the device: bundled ML Kit models for text, plus barcodes (Code 39, Code 128, Data Matrix, QR, PDF417)
 - Validates the check digit and repairs common misreads (`8`/`B`, `5`/`S`, `0`/`D`…) where the check digit allows it
@@ -11,7 +15,7 @@ On-device VIN scanner and decoder for Android apps written in Kotlin. Reads VINs
 - Live boxes over the camera preview, zoom, torch and a scan area
 - VINs in photos
 
-**The basic scanner is free, also in production.** PRO features need a license key in release builds and work without one in debuggable builds. A release build needs a key on an emulator too. Get a key at [vin.parkr.app](https://vin.parkr.app).
+**The basic scanner is free, also in production.** PRO features need a license key in release builds and work without one in debuggable builds. A release build needs a key on an emulator too. Get a key at [vin.parkr.app](https://vin.parkr.app/?utm_source=readme-android).
 
 ## Installation
 
@@ -33,7 +37,7 @@ Requires Android 7.0 (API 24). The ML Kit models are bundled, so Google Play ser
 
 ## Example app
 
-[`example/`](example) is a minimal Kotlin app: a full-screen camera view that shows the VIN it reads and what it decodes. Open it in Android Studio, or run `./gradlew :app:installDebug` in `example/` with a phone connected. To try a build of `vin-core` before it is on Maven Central, pass `-PvinMavenRepo=<vin-core>/core/dist/android/maven`.
+[`example/`](example) is a minimal Kotlin app: a full-screen camera view that shows the VIN it reads and what it decodes. Open it in Android Studio, or run `./gradlew :app:installDebug` in `example/` with a phone connected.
 
 ## Live camera
 
