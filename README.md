@@ -21,7 +21,7 @@ repositories {
 }
 
 dependencies {
-  implementation("app.parkr:vin:0.1.0")
+  implementation("app.parkr:vin:0.1.1")
 }
 ```
 
@@ -75,7 +75,7 @@ Without it, decoding gives the make, country, model year and plant code. The opt
 Add one dependency. VinKit finds it by itself:
 
 ```kotlin
-implementation("app.parkr:vin-db:0.1.0")
+implementation("app.parkr:vin-db:0.1.1")
 ```
 
 ```kotlin
